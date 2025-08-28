@@ -4,8 +4,10 @@ import 'react-toastify/dist/ReactToastify.css';
 import UploadExcel from '../components/UploadExcel.js';
 import Forms from '../components/Forms.js';
 import PastForms from '../components/PastForms.js';
-import InternalEventUploadForm from '../components/InternalEventUploadForm';
-import InternalEventsListOperator from '../components/InternalEventListOperator.js';
+import AdminFormCreator from '../components/AdminformCreator.js';
+import RegistrationForm from '../components/RegistrationForm.js';
+//import InternalEventUploadForm from '../components/InternalEventUploadForm';
+//import InternalEventsListOperator from '../components/InternalEventListOperator.js';
 
 const OperatorPage = ({ username }) => {
     const [activeSection, setActiveSection] = useState('Approvals');
@@ -36,7 +38,7 @@ const OperatorPage = ({ username }) => {
             <nav style={styles.sidebar}>
                 <h2 style={styles.sidebarHeader}>DASHBOARD</h2>
                 <ul style={styles.navList}>
-                    {['Approvals', 'Past Approvals', 'Student Records', 'Internal Lists Upload', 'Internal Lists', 'Profile'].map((section) => (
+                    {['Approvals', 'Past Approvals', 'Registrations', 'View Registrations', 'Student Records', 'Profile'].map((section) => (
                         <li
                             key={section}
                             style={{
@@ -62,6 +64,7 @@ const OperatorPage = ({ username }) => {
                         <span className="badge rounded-pill text-bg-primary">VERIFYPOINT</span>
                     </h1>
                 </div>
+                {/*
                 {activeSection === 'Internal Lists Upload' && (
                     <InternalEventUploadForm />
                 )
@@ -70,7 +73,7 @@ const OperatorPage = ({ username }) => {
                     <InternalEventsListOperator />
                 )
                 }
-
+                */}
                 {activeSection === 'Approvals' && (
                     <Forms />
                 )
@@ -79,6 +82,10 @@ const OperatorPage = ({ username }) => {
                 {activeSection === 'Past Approvals' && (
                     <PastForms />
                 )}
+
+                {activeSection === 'Registrations' && <AdminFormCreator />}
+
+                {activeSection === 'View Registrations' && <RegistrationForm />}
 
                 {
                     activeSection === 'Student Records' && (
@@ -163,6 +170,7 @@ const styles = {
         padding: '20px',
         display: 'flex',
         flexDirection: 'column',
+        zIndex: '1000'
     },
     sidebarHeader: {
         fontSize: '1.5rem',

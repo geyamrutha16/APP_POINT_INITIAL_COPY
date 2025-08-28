@@ -164,7 +164,10 @@ const VerifyForms = () => {
                         <h4 className="text-lg font-semibold">Certificates:</h4>
                         {form.certificates.map((cert, index) => (
                             <div key={index} className="p-2 border-b">
-                                <p><strong>File URL:</strong> {cert.fileUrl}</p>
+                                <p>
+                                    <strong>File URL:</strong>
+                                    <a href={cert.fileUrl} target="_blank" rel="noopener noreferrer">{cert.fileUrl}</a>
+                                </p>
                                 <p><strong>Event Type:</strong> {cert.eventType}</p>
                                 {editFormId === form._id && !cert.verified ? (
                                     <>

@@ -7,6 +7,15 @@ import VerifyForms from '../components/VerifyForms.js';
 import PastForms from '../components/PastForms.js';
 import InternalEventList from '../components/InternalEventList';
 import CertificatesList from '../components/CertificatesList.js';
+import AdminFormCreator from '../components/AdminformCreator.js';
+import ViewForms from '../components/ViewForm.js';
+import EventListWithParticipants from '../components/EventListWithParticipants.js';
+import UserRegistrationForm from '../components/UserRegistrationForm.js';
+import RegistrationForm from '../components/RegistrationForm.js';
+import ParticipantsList from '../components/ParticipationList.js';
+import SubmissionsList from '../components/SubmissionsList.js';
+import ViewForm from '../components/ViewForm.js';
+
 
 const AdminPage = ({ role }) => {
     const [activeSection, setActiveSection] = useState('Dashboard');
@@ -107,7 +116,7 @@ const AdminPage = ({ role }) => {
             <nav style={styles.sidebar}>
                 <h2 style={styles.sidebarHeader}>DASHBOARD</h2>
                 <ul style={styles.navList}>
-                    {['Dashboard', 'Promotion Dashboard', 'Verify Approvals', 'Past Approvals', 'Internal Events List', 'Certificates', 'Operators', 'Profile'].map((section) => (
+                    {['Dashboard', 'Promotion Dashboard', 'View Registrations', 'Participants', 'Verify Approvals', 'Past Approvals', 'Certificates', 'Operators', 'Profile'].map((section) => (
                         <li
                             key={section}
                             style={{
@@ -136,7 +145,19 @@ const AdminPage = ({ role }) => {
 
                 {activeSection === 'Verify Approvals' && <VerifyForms />}
 
+                {/*{activeSection === 'Registrations' && <AdminFormCreator />}*/}
+
+                {activeSection === 'View Registrations' && <RegistrationForm />}
+
+                {activeSection === 'Participants' && <InternalEventList />}
+
+                {activeSection === 'ParticipationList' && <ParticipantsList />}
+
+                {activeSection === 'Submissions List' && <SubmissionsList />}
+
                 {activeSection === 'Past Approvals' && <PastForms />}
+
+                {activeSection === 'List' && <EventListWithParticipants />}
 
                 {activeSection === 'Certificates' && <CertificatesList />}
 
@@ -294,6 +315,7 @@ const styles = {
         padding: '20px',
         display: 'flex',
         flexDirection: 'column',
+        zIndex: '1000'
     },
     sidebarHeader: {
         fontSize: '1.5rem',

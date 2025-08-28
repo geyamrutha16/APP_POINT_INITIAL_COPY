@@ -9,16 +9,11 @@ const InternalEventsListOperator = () => {
     const [loading, setLoading] = useState(true);
     const [expandedEvent, setExpandedEvent] = useState(null);
 
-    const fetchEvents = () => {
-        setLoading(true);
-        axios.get('http://localhost:5000/api/internal-events')
-            .then((res) => setEvents(res.data))
-            .catch((err) => console.error('Error fetching internal events:', err))
-            .finally(() => setLoading(false));
-    };
-
     useEffect(() => {
-        fetchEvents();
+        axios.get('http://localhost:5000/api/forms/registrations')
+            .then(res => setEvents(res.data))
+            .catch(err => console.error('Error fetching events:', err))
+            .finally(() => setLoading(false));
     }, []);
 
     const toggleEvent = (id) => {

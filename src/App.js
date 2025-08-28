@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage';
 import Login from './pages/Login';
 import NotFound from './pages/NotFound';
 import { useLocation } from "react-router-dom";
+import UserForm from "./pages/UserForm";
 
 const OperatorRoute = () => {
   const location = useLocation();
@@ -26,6 +27,7 @@ function App() {
         <Route path="/operator" element={<OperatorRoute />} />
         <Route path="/admin" element={<AdminPage role="admin" />} />
         <Route path="*" element={<NotFound />} />
+        <Route path="/form/:id" element={<UserForm />} />
       </Routes>
     </Router>
   );
